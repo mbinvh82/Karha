@@ -24,7 +24,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro Text","Vazirmatn",Tahoma,sans-serif}
-  body{padding:env(safe-area-inset-top) 0 calc(190px + env(safe-area-inset-bottom));min-height:100vh}
+  body{padding:env(safe-area-inset-top) 0 calc(160px + env(safe-area-inset-bottom));min-height:100vh}
   button{font:inherit;color:inherit}
   header{padding:16px 14px 6px;display:flex;align-items:center;gap:6px}
   .iconbtn{display:flex;align-items:center;justify-content:center;border:0;background:var(--card);width:40px;height:40px;border-radius:12px;font-size:18px;box-shadow:0 1px 0 var(--line);flex:none}
@@ -50,18 +50,42 @@
   .banner button.x{background:transparent;color:var(--muted);padding:8px 4px}
 
   ul{list-style:none;margin:0;padding:0 16px}
-  li{background:var(--card);border-radius:14px;margin:8px 0;padding:12px 14px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 1px 0 var(--line);border-right:4px solid transparent}
-  li.urgent{border-right-color:var(--danger);background:linear-gradient(to left,var(--danger-soft),var(--card) 60%)}
-  li .chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
-  li.done .chk{background:var(--accent);border-color:var(--accent)}
-  li .body{flex:1;min-width:0}
-  li .txt{font-size:16px;line-height:1.6;word-break:break-word;outline:none}
-  li.done .txt{text-decoration:line-through;color:var(--muted)}
-  li .meta{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--muted)}
-  li .tag{border:0;background:var(--accent-soft);border-radius:8px;padding:2px 8px;font-size:11px}
-  li .flag{flex:none;border:0;background:none;font-size:15px;padding:2px 4px;opacity:.35;font-weight:800;color:var(--danger)}
-  li.urgent .flag{opacity:1}
-  li .del{flex:none;border:0;background:none;color:var(--muted);font-size:17px;padding:2px}
+  .card{background:var(--card);border-radius:14px;margin:0;position:relative;z-index:1;transition:transform .22s ease;touch-action:pan-y;padding:12px 14px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 1px 0 var(--line);border-right:4px solid transparent}
+  .card.urgent{border-right-color:var(--danger);background:linear-gradient(to left,var(--danger-soft),var(--card) 60%)}
+  .card .chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+  .card.done .chk{background:var(--accent);border-color:var(--accent)}
+  .card .body{flex:1;min-width:0}
+  .card .txt{font-size:16px;line-height:1.6;word-break:break-word;outline:none}
+  .card.done .txt{text-decoration:line-through;color:var(--muted)}
+  .card .meta{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--muted)}
+  .card .tag{border:0;background:var(--accent-soft);border-radius:8px;padding:2px 8px;font-size:11px}
+  .card .flag{flex:none;border:0;background:none;font-size:15px;padding:2px 4px;opacity:.35;font-weight:800;color:var(--danger)}
+  .card.urgent .flag{opacity:1}
+  .card .del{flex:none;border:0;background:none;color:var(--muted);font-size:17px;padding:2px}
+  li.sw{position:relative;margin:8px 0;border-radius:14px;overflow:hidden}
+  .card.drag{transition:none}
+  .swbg{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;font-size:14px;font-weight:700;color:#fff;border-radius:14px;opacity:0}
+  .swbg.done{background:var(--accent);justify-content:flex-end}
+  .swbg.later{background:var(--gold);justify-content:flex-start}
+  .seg{display:flex;margin:2px auto 4px;background:var(--line);border-radius:11px;padding:3px;width:180px}
+  .seg button{flex:1;border:0;background:none;border-radius:9px;padding:6px 0;font-size:13px;color:var(--muted)}
+  .seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .dayhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 4px 2px;padding:7px 10px;border-radius:12px}
+  .dayhead.sel{background:var(--accent-soft)}
+  .dayhead .dn{font-weight:700;font-size:15px}
+  .dayhead .dd{font-size:12px;color:var(--muted)}
+  .dayhead .cnt{margin-right:auto;font-size:12px;color:var(--muted)}
+  .dayhead .open{border:0;background:var(--card);border-radius:9px;padding:4px 10px;font-size:12px;box-shadow:0 1px 0 var(--line)}
+  .dayhead.today .dn{color:var(--accent)}
+  .none{display:none}
+  .dayhead.empty .dn{color:var(--muted);font-weight:600}
+  .quick{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 11px;font-size:13px;white-space:nowrap}
+  .quick button.edit{color:var(--muted)}
+  .qrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .qrow span{flex:1}
+  .qrow button{border:0;background:none;color:var(--muted);font-size:16px}
   .empty{text-align:center;color:var(--muted);padding:44px 20px;font-size:15px;line-height:1.9}
   .sectionlabel{padding:14px 22px 0;font-size:13px;color:var(--muted)}
 
@@ -69,11 +93,6 @@
   .inputrow{display:flex;gap:8px;align-items:flex-end}
   textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 13px;font:inherit;font-size:16px;line-height:1.5;min-height:46px;max-height:130px}
   .add{border:0;background:var(--accent);color:#fff !important;border-radius:14px;height:46px;padding:0 16px;font-size:15px;font-weight:600}
-  .micwrap{display:flex;justify-content:center;margin-top:10px}
-  .mic{width:66px;height:66px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.15)}
-  .mic svg{width:28px;height:28px}
-  .mic.rec{background:var(--danger);animation:pulse 1.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,68,58,.5)}70%{box-shadow:0 0 0 16px rgba(217,68,58,0)}100%{box-shadow:0 0 0 0 rgba(217,68,58,0)}}
   .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;min-height:16px}
 
   .badge{display:inline-block;border-radius:8px;padding:2px 8px;font-size:11px;white-space:nowrap}
@@ -130,6 +149,7 @@
   <button class="iconbtn" id="calBtn" aria-label="تقویم مناسبت‌ها">📅</button>
 </header>
 
+<div class="seg"><button id="vDay" class="on">روز</button><button id="vWeek">هفته</button></div>
 <div class="progress"><i id="bar"></i></div>
 <div class="chips" id="chips"></div>
 
@@ -139,16 +159,12 @@
 <div class="empty" id="empty"></div>
 
 <div class="dock">
+  <div class="quick" id="quick"></div>
   <div class="inputrow">
-    <textarea id="input" rows="1" placeholder="کارت رو بگو یا بنویس…"></textarea>
+    <textarea id="input" rows="1" placeholder="کارت رو بنویس…"></textarea>
     <button class="add" id="addBtn">افزودن</button>
   </div>
-  <div class="micwrap">
-    <button class="mic" id="micBtn" aria-label="ضبط صدا">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
-    </button>
-  </div>
-  <div class="hint" id="hint">بین چند کار بگو «کار بعدی»، برای کار مهم بگو «فوری»</div>
+  <div class="hint" id="hint">کار رو به راست بکش: انجام شد، به چپ بکش: فردا</div>
 </div>
 
 <!-- calendar screen -->
@@ -170,6 +186,13 @@
   <button class="dbtn" id="exportBtn">📤 گرفتن بکاپ</button>
   <button class="dbtn" id="importBtn">📥 بازگردانی از بکاپ</button>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button class="dbtn close" data-close>بستن</button>
+</dialog>
+
+<dialog id="quickDlg">
+  <h3>میان‌برها</h3>
+  <div id="quickList"></div>
+  <div class="row" style="margin-top:10px"><input class="field" id="quickNew" placeholder="مثلاً: پیگیری مشتری"><button class="dbtn primary" id="quickAdd" style="width:auto;padding:0 16px;margin:6px 0">+</button></div>
   <button class="dbtn close" data-close>بستن</button>
 </dialog>
 
@@ -196,7 +219,7 @@
 <script src="occasions.js"></script>
 <script>
 (() => {
-  const KEY = 'karha.v1', EVKEY = 'karha.events.v1', PREPKEY = 'karha.prep.v1';
+  const KEY = 'karha.v1', EVKEY = 'karha.events.v1', PREPKEY = 'karha.prep.v1', QKEY = 'karha.quick.v1';
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2,'0');
   const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -213,7 +236,8 @@
   const save = () => store(KEY, db);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
-  let current = todayKey(), filter = 'all', calFilter = 'all';
+  let current = todayKey(), filter = 'all', calFilter = 'all', view = 'day', target = todayKey();
+  let quick = load(QKEY, ['پیگیری مشتری', 'ارسال سفارش', 'تماس با تولیدی', 'استوری اینستاگرام', 'آپدیت قیمت سایت', 'جواب دایرکت‌ها']);
 
   // ---------- categories ----------
   const TAGS = [
@@ -267,31 +291,74 @@
   }
 
   // ---------- render tasks ----------
+  const matches = t => filter === 'all' ? true : filter === 'urgent' ? t.urgent : (t.tag || 'other') === filter;
+  const sortOpen = (a,b) => (b.urgent - a.urgent) || (a.created - b.created);
+  const addTarget = () => view === 'week' ? target : current;
+
   function render(){
+    $('vDay').classList.toggle('on', view === 'day'); $('vWeek').classList.toggle('on', view === 'week');
+    $('dayOcc').innerHTML = '';
+    if (view === 'week') return renderWeek();
     const all = db[current] || [];
     $('dayName').textContent = dayLabel(current);
     $('dayDate').textContent = fmtWeek.format(fromKey(current)) + '، ' + fmtDate.format(fromKey(current));
     $('goToday').style.display = current === todayKey() ? 'none' : 'inline-block';
-    $('dayOcc').innerHTML = '';
+    $('goToday').textContent = 'برگشت به امروز';
     occOn(current).forEach(e => { const b = document.createElement('span'); b.className = 'badge b-' + e.type; b.textContent = e.name; $('dayOcc').appendChild(b); });
+    $('input').placeholder = current === todayKey() ? 'کارت رو بنویس…' : `کار برای ${dayLabel(current)}…`;
 
     renderChips(all);
-    const items = all.filter(t => filter === 'all' ? true : filter === 'urgent' ? t.urgent : (t.tag || 'other') === filter);
-    const open = items.filter(t => !t.done).sort((a,b) => (b.urgent - a.urgent) || (a.created - b.created));
+    const items = all.filter(matches);
+    const open = items.filter(t => !t.done).sort(sortOpen);
     const done = items.filter(t => t.done);
     const list = $('list'); list.innerHTML = '';
-    open.forEach(t => list.appendChild(row(t)));
+    open.forEach(t => list.appendChild(row(t, current)));
     if (done.length && open.length){
       const s = document.createElement('div'); s.className = 'sectionlabel'; s.textContent = `انجام شده (${fa(done.length)})`; list.appendChild(s);
     }
-    done.forEach(t => list.appendChild(row(t)));
+    done.forEach(t => list.appendChild(row(t, current)));
 
     const empty = $('empty');
     empty.style.display = items.length ? 'none' : 'block';
-    empty.innerHTML = all.length ? 'کاری توی این دسته نیست.' : 'هنوز کاری برای این روز ثبت نشده.<br>دکمه‌ی میکروفون رو بزن و بگو چی کار داری 🎙️';
+    empty.innerHTML = all.length ? 'کاری توی این دسته نیست.' : 'هنوز کاری برای این روز ثبت نشده.<br>کارت رو پایین صفحه بنویس یا از میان‌برها استفاده کن';
     const allDone = all.filter(t => t.done).length;
     $('bar').style.width = all.length ? (allDone / all.length * 100) + '%' : '0';
     renderBanners();
+  }
+
+  function renderWeek(){
+    const ws = current, we = shift(ws, 6), diff = daysBetween(todayKey(), ws);
+    $('dayName').textContent = diff === 0 ? '۷ روز آینده' : diff === 7 ? 'هفته‌ی بعد' : diff === -7 ? 'هفته‌ی قبل' : '۷ روز';
+    $('dayDate').textContent = `${fmtDM.format(fromKey(ws))} تا ${fmtDM.format(fromKey(we))}`;
+    $('goToday').style.display = diff === 0 ? 'none' : 'inline-block';
+    $('goToday').textContent = 'برگشت به امروز';
+    if (target < ws || target > we) target = (todayKey() >= ws && todayKey() <= we) ? todayKey() : ws;
+    $('input').placeholder = `کار برای ${dayLabel(target)} (${fmtDM.format(fromKey(target))})…`;
+    $('banners').innerHTML = '';
+
+    const weekAll = []; for (let i = 0; i < 7; i++) (db[shift(ws,i)] || []).forEach(t => weekAll.push(t));
+    renderChips(weekAll);
+    const wDone = weekAll.filter(t => t.done).length;
+    $('bar').style.width = weekAll.length ? (wDone / weekAll.length * 100) + '%' : '0';
+
+    const list = $('list'); list.innerHTML = ''; $('empty').style.display = 'none';
+    for (let i = 0; i < 7; i++){
+      const k = shift(ws, i), all = db[k] || [];
+      const items = all.filter(matches), open = items.filter(t => !t.done).sort(sortOpen), done = items.filter(t => t.done);
+      const h = document.createElement('div'); h.className = 'dayhead' + (k === target ? ' sel' : '') + (k === todayKey() ? ' today' : '') + (all.length ? '' : ' empty');
+      const dn = document.createElement('span'); dn.className = 'dn'; dn.textContent = fmtWeek.format(fromKey(k)) + (k === todayKey() ? ' (امروز)' : '');
+      const dd = document.createElement('span'); dd.className = 'dd'; dd.textContent = fmtDM.format(fromKey(k));
+      h.append(dn, dd);
+      occOn(k).forEach(e => { const b = document.createElement('span'); b.className = 'badge b-' + e.type; b.textContent = e.name; h.appendChild(b); });
+      const cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = all.length ? `${fa(all.filter(t=>t.done).length)}/${fa(all.length)}` : 'خالی';
+      const op = document.createElement('button'); op.className = 'open'; op.textContent = 'باز کن';
+      op.onclick = ev => { ev.stopPropagation(); current = k; view = 'day'; render(); window.scrollTo(0,0); };
+      h.append(cnt, op);
+      h.onclick = () => { target = k; render(); };
+      list.appendChild(h);
+      if (!items.length){ const n = document.createElement('div'); n.className = 'none'; n.textContent = all.length ? 'کاری توی این دسته نیست' : '—'; list.appendChild(n); }
+      open.concat(done).forEach(t => list.appendChild(row(t, k)));
+    }
   }
 
   function renderChips(all){
@@ -312,10 +379,22 @@
     if (filter !== 'all' && filter !== 'urgent' && !counts[filter]) mk(filter, tagById(filter).icon + ' ' + tagById(filter).name);
   }
 
-  function row(t){
-    const li = document.createElement('li');
-    if (t.done) li.classList.add('done');
-    if (t.urgent && !t.done) li.classList.add('urgent');
+  function removeTask(t, k){
+    const arr = db[k] || []; const i = arr.indexOf(t); if (i < 0) return -1;
+    arr.splice(i,1); if (!arr.length) delete db[k]; return i;
+  }
+  function moveTask(t, from, to){
+    const i = removeTask(t, from); (db[to] ||= []).push(t); save(); render();
+    toast(`رفت به ${dayLabel(to)}`, 'برگردون', () => { removeTask(t, to); (db[from] ||= []).splice(Math.max(i,0),0,t); save(); render(); });
+  }
+
+  function row(t, k){
+    const li = document.createElement('li'); li.className = 'sw';
+    const bgDone = document.createElement('div'); bgDone.className = 'swbg done'; bgDone.textContent = t.done ? '↩︎ برگرد به لیست' : '✓ انجام شد';
+    const bgLater = document.createElement('div'); bgLater.className = 'swbg later'; bgLater.textContent = 'بره فردا ⏭';
+    const card = document.createElement('div'); card.className = 'card';
+    if (t.done) card.classList.add('done');
+    if (t.urgent && !t.done) card.classList.add('urgent');
     const chk = document.createElement('div'); chk.className = 'chk'; chk.textContent = t.done ? '✓' : '';
     chk.onclick = () => { t.done = !t.done; save(); render(); };
     const body = document.createElement('div'); body.className = 'body';
@@ -334,12 +413,47 @@
     flag.onclick = () => { t.urgent = !t.urgent; save(); render(); toast(t.urgent ? 'فوری شد' : 'از فوری درآمد'); };
     const del = document.createElement('button'); del.className = 'del'; del.textContent = '✕'; del.setAttribute('aria-label','حذف');
     del.onclick = () => {
-      const k = current, arr = db[k]; const i = arr.indexOf(t); arr.splice(i,1);
-      if (!arr.length) delete db[k];
-      save(); render();
+      const i = removeTask(t, k); save(); render();
       toast('حذف شد', 'برگردون', () => { (db[k] ||= []).splice(i,0,t); save(); render(); });
     };
-    li.append(chk, body, flag, del);
+    card.append(chk, body, flag, del);
+    li.append(bgDone, bgLater, card);
+
+    // ---- swipe: right = done, left = tomorrow ----
+    let x0 = 0, y0 = 0, dx = 0, mode = null; const TH = 90;
+    card.addEventListener('touchstart', e => {
+      if (txt.isContentEditable) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = 'wait';
+    }, {passive:true});
+    card.addEventListener('touchmove', e => {
+      if (!mode) return;
+      const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+      if (mode === 'wait'){
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        mode = Math.abs(mx) > Math.abs(my) ? 'h' : null;
+        if (mode === 'h') card.classList.add('drag');
+        if (!mode) return;
+      }
+      e.preventDefault();
+      dx = mx;
+      card.style.transform = `translateX(${dx}px)`;
+      const p = Math.min(Math.abs(dx) / TH, 1);
+      bgDone.style.opacity = dx > 0 ? p : 0; bgLater.style.opacity = dx < 0 ? p : 0;
+    }, {passive:false});
+    const end = () => {
+      if (mode !== 'h'){ mode = null; return; }
+      mode = null; card.classList.remove('drag');
+      if (dx > TH){
+        card.style.transform = 'translateX(110%)';
+        setTimeout(() => { t.done = !t.done; save(); render(); if (t.done) toast('انجام شد ✓', 'برگردون', () => { t.done = false; save(); render(); }); }, 180);
+      } else if (dx < -TH){
+        card.style.transform = 'translateX(-110%)';
+        setTimeout(() => moveTask(t, k, shift(k, 1)), 180);
+      } else {
+        card.style.transform = ''; bgDone.style.opacity = 0; bgLater.style.opacity = 0;
+      }
+    };
+    card.addEventListener('touchend', end); card.addEventListener('touchcancel', end);
     return li;
   }
 
@@ -399,47 +513,48 @@
   function addFromInput(){
     const tasks = splitTasks($('input').value);
     if (!tasks.length) return;
-    const arr = (db[current] ||= []); tasks.forEach(t => arr.push(t));
+    const k = addTarget(); const arr = (db[k] ||= []); tasks.forEach(t => arr.push(t));
     save(); $('input').value = ''; autosize(); if (filter !== 'all') filter = 'all'; render();
-    toast(tasks.length > 1 ? `${fa(tasks.length)} کار اضافه شد` : `اضافه شد · ${tagById(tasks[0].tag).name}${tasks[0].urgent ? ' · فوری' : ''}`);
+    toast((tasks.length > 1 ? `${fa(tasks.length)} کار اضافه شد` : `اضافه شد، ${tagById(tasks[0].tag).name}${tasks[0].urgent ? '، فوری' : ''}`) + (k !== todayKey() ? ` (${dayLabel(k)})` : ''));
   }
   $('addBtn').onclick = addFromInput;
   $('input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); addFromInput(); } });
   function autosize(){ const t = $('input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 130) + 'px'; }
   $('input').addEventListener('input', autosize);
 
-  // ---------- voice ----------
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = null, recording = false, baseText = '', finalText = '';
-  function startRec(){
-    if (!SR){ useKeyboard(); return; }
-    try { rec = new SR(); rec.lang = 'fa-IR'; rec.interimResults = true; rec.continuous = false; } catch(e){ useKeyboard(); return; }
-    baseText = $('input').value.trim(); finalText = '';
-    rec.onresult = e => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++){ const r = e.results[i]; if (r.isFinal) finalText += r[0].transcript + ' '; else interim += r[0].transcript; }
-      $('input').value = [baseText, (finalText + interim).trim()].filter(Boolean).join('\n'); autosize();
-    };
-    rec.onerror = e => {
-      stopUI();
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') useKeyboard();
-      else if (e.error === 'no-speech') $('hint').textContent = 'صدایی نشنیدم، دوباره امتحان کن';
-      else if (e.error === 'language-not-supported') $('hint').textContent = 'تشخیص فارسی پشتیبانی نشد — از میکروفون کیبورد استفاده کن';
-      else $('hint').textContent = 'مشکلی پیش اومد (' + e.error + ')';
-    };
-    rec.onend = () => { const was = recording; stopUI(); if (was && finalText.trim()) $('hint').textContent = 'متن رو چک کن و «افزودن» رو بزن'; };
-    try { rec.start(); recording = true; $('micBtn').classList.add('rec'); $('hint').textContent = 'دارم گوش می‌دم… دوباره بزن تا تموم بشه'; } catch(e){ useKeyboard(); }
+  // ---------- quick shortcuts ----------
+  function renderQuick(){
+    const box = $('quick'); box.innerHTML = '';
+    quick.forEach(q => {
+      const b = document.createElement('button'); b.textContent = q;
+      b.onclick = () => {
+        const inp = $('input'); const cur = inp.value.trim();
+        inp.value = (cur ? cur + '\n' : '') + q + ' ';
+        autosize(); inp.focus(); const L = inp.value.length; inp.setSelectionRange(L, L);
+      };
+      box.appendChild(b);
+    });
+    const e = document.createElement('button'); e.className = 'edit'; e.textContent = '✏️ ویرایش';
+    e.onclick = openQuick; box.appendChild(e);
   }
-  function stopUI(){ recording = false; $('micBtn').classList.remove('rec'); }
-  function useKeyboard(){ stopUI(); $('hint').textContent = 'میکروفون اپ اینجا در دسترس نیست — روی کادر متن بزن و از 🎙️ کیبورد استفاده کن'; $('input').focus(); }
-  // iPhone/iPad: Apple speech recognition has no Persian, so use the keyboard's (Gboard) mic instead
-  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const kbHint = 'روی میکروفون کیبورد Gboard بزن و حرف بزن · بین کارها بگو «کار بعدی»';
-  if (IOS) $('hint').textContent = 'دکمه رو بزن، بعد با میکروفون کیبورد Gboard حرف بزن';
-  $('micBtn').onclick = () => {
-    if (IOS){ $('input').focus(); $('hint').textContent = kbHint; return; }
-    if (recording){ try{ rec.stop(); }catch(e){} stopUI(); } else startRec();
+  function openQuick(){
+    const list = $('quickList'); list.innerHTML = '';
+    quick.forEach((q, i) => {
+      const r = document.createElement('div'); r.className = 'qrow';
+      const sp = document.createElement('span'); sp.textContent = q;
+      const up = document.createElement('button'); up.textContent = '↑'; up.disabled = i === 0;
+      up.onclick = () => { [quick[i-1], quick[i]] = [quick[i], quick[i-1]]; store(QKEY, quick); openQuick(); renderQuick(); };
+      const x = document.createElement('button'); x.textContent = '✕';
+      x.onclick = () => { quick.splice(i,1); store(QKEY, quick); openQuick(); renderQuick(); };
+      r.append(sp, up, x); list.appendChild(r);
+    });
+    if (!$('quickDlg').open) $('quickDlg').showModal();
+  }
+  $('quickAdd').onclick = () => {
+    const v = $('quickNew').value.trim(); if (!v) return;
+    quick.push(v); store(QKEY, quick); $('quickNew').value = ''; openQuick(); renderQuick();
   };
+  $('quickNew').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('quickAdd').click(); } });
 
   // ---------- calendar screen ----------
   function renderCal(){
@@ -463,7 +578,7 @@
           <div class="left">${left === 0 ? 'امروز' : left === 1 ? 'فردا' : fa(left) + ' روز'}<br><span class="badge b-${e.type}">${TYPE[e.type]}</span></div>`;
         d.querySelector('.n').textContent = e.name;
         if (tip){ const s = document.createElement('small'); s.textContent = tip; d.querySelector('.n').appendChild(s); }
-        d.onclick = () => { current = e.key; filter = 'all'; closeCal(); render(); };
+        d.onclick = () => { current = e.key; view = 'day'; filter = 'all'; closeCal(); render(); };
         if (e.custom){
           const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕';
           x.onclick = ev => { ev.stopPropagation(); if (!confirmDel(e.name)) return; customEvents = customEvents.filter(c => c.id !== e.id); store(EVKEY, customEvents); renderCal(); render(); };
@@ -497,16 +612,18 @@
   };
 
   // ---------- nav ----------
-  $('prevDay').onclick = () => { current = shift(current, -1); render(); };
-  $('nextDay').onclick = () => { current = shift(current, 1); render(); };
-  $('goToday').onclick = () => { current = todayKey(); render(); };
+  $('prevDay').onclick = () => { current = shift(current, view === 'week' ? -7 : -1); render(); };
+  $('nextDay').onclick = () => { current = shift(current, view === 'week' ? 7 : 1); render(); };
+  $('goToday').onclick = () => { current = todayKey(); target = todayKey(); render(); };
+  $('vDay').onclick = () => { if (view === 'week'){ view = 'day'; current = target; render(); } };
+  $('vWeek').onclick = () => { if (view === 'day'){ view = 'week'; target = current; render(); } };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
   // ---------- backup ----------
   $('menuBtn').onclick = () => $('menu').showModal();
   $('exportBtn').onclick = async () => {
-    const data = JSON.stringify({app:'karha', version:2, exported:new Date().toISOString(), db, events:customEvents}, null, 1);
+    const data = JSON.stringify({app:'karha', version:2, exported:new Date().toISOString(), db, events:customEvents, quick}, null, 1);
     const name = `karha-backup-${todayKey()}.json`;
     const file = new File([data], name, {type:'application/json'});
     if (navigator.canShare && navigator.canShare({files:[file]})){
@@ -530,6 +647,7 @@
         obj.events.forEach(x => { if (x && x.name && !ids.has(x.id)) customEvents.push(x); });
         store(EVKEY, customEvents);
       }
+      if (Array.isArray(obj.quick)){ obj.quick.forEach(q => { if (typeof q === 'string' && !quick.includes(q)) quick.push(q); }); store(QKEY, quick); renderQuick(); }
       save(); render(); $('menu').close(); toast(`${fa(n)} کار بازگردانی شد`);
     } catch(err){ toast('فایل بکاپ معتبر نیست'); }
     e.target.value = '';
@@ -553,6 +671,7 @@
   if (migrated) save();
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  renderQuick();
   render();
 })();
 </script>
