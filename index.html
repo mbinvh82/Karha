@@ -432,7 +432,14 @@
   }
   function stopUI(){ recording = false; $('micBtn').classList.remove('rec'); }
   function useKeyboard(){ stopUI(); $('hint').textContent = 'میکروفون اپ اینجا در دسترس نیست — روی کادر متن بزن و از 🎙️ کیبورد استفاده کن'; $('input').focus(); }
-  $('micBtn').onclick = () => { if (recording){ try{ rec.stop(); }catch(e){} stopUI(); } else startRec(); };
+  // iPhone/iPad: Apple speech recognition has no Persian, so use the keyboard's (Gboard) mic instead
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const kbHint = 'روی میکروفون کیبورد Gboard بزن و حرف بزن · بین کارها بگو «کار بعدی»';
+  if (IOS) $('hint').textContent = 'دکمه رو بزن، بعد با میکروفون کیبورد Gboard حرف بزن';
+  $('micBtn').onclick = () => {
+    if (IOS){ $('input').focus(); $('hint').textContent = kbHint; return; }
+    if (recording){ try{ rec.stop(); }catch(e){} stopUI(); } else startRec();
+  };
 
   // ---------- calendar screen ----------
   function renderCal(){

@@ -1,4 +1,4 @@
-const CACHE = 'karha-v2';
+const CACHE = 'karha-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon.png', './occasions.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
